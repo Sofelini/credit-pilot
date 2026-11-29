@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги пилота кредитов</title>
+<meta name="description" content="Итоги пилота кредита для бизнеса в личном кабинете Эвотора, 11–29 ноября 2026: воронка, банки, план и критерии оценки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: защита пилота перед руководством, по цифрам, без прикрас
+   IDEA тёмная аналитическая панель из референса; экраны листаются как слайды
+   PICTURE на каждом экране главный график или таблица в карточке, остальное — карточки-факты
+   COLOUR оболочка #1E1F23, карточки #2A2B30, акцент оранжевый #FF8540, светлая карточка #DEDDDA
+   TYPE Onest 700 для цифр и заголовков, Onest 400–500 для текста
+   LAYOUT ноутбук: рамка, меню слева, 3 колонки карточек; 720px: меню сверху, 2 колонки; телефон: 1 колонка, свайп */
+:root{color-scheme:dark;--page:#59616B;--shell:#1E1F23;--line:#34363D;--card:#2A2B30;--card2:#33353B;--ink:#F2F0EC;--muted:#A3A6AD;--or:#FF8540;--or-ink:#FF9A5C;--on-or:#1B1B1E;--on-or-m:#3A2A20;--lt:#DEDDDA;--on-lt:#1B1B1E;--on-lt-m:#55575E;--hatch:repeating-linear-gradient(135deg,#FF8540 0 7px,#E46A2A 7px 10px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 'Onest',Arial,sans-serif;overflow:hidden;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.shell{height:100%;background:var(--shell);border-radius:28px;display:grid;grid-template-columns:248px minmax(0,1fr);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.side{border-right:1px solid var(--line);padding:22px 18px 18px;display:flex;flex-direction:column;gap:18px;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;padding-left:8px}
+.logo svg{flex:none}
+.me{display:flex;align-items:center;gap:12px;padding:0 6px}
+.me div:last-child{display:flex;flex-direction:column;line-height:1.3}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--or);color:var(--on-or);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.me b{font-size:15px}
+.me span{font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+nav{display:flex;flex-direction:column;gap:2px}
+nav p{margin:10px 0 2px 12px;font-size:13px;color:var(--muted)}
+nav a{display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:15px;min-height:34px}
+nav a:hover{color:var(--ink);background:#26282D}
+nav a[aria-current=true]{background:var(--card2);color:var(--ink)}
+nav a i{width:8px;height:8px;border-radius:2px;background:currentColor;flex:none;opacity:.6}
+nav a[aria-current=true] i{background:var(--or);opacity:1}
+.hint{margin-top:auto;font-size:13px;color:var(--muted);padding-left:14px}
+.hint kbd{border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:inherit}
+main{display:flex;flex-direction:column;min-height:0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 28px 12px}
+.top h1{margin:0;font-size:20px;font-weight:600}
+.top .chip{margin-right:auto}
+.ctrl{display:flex;align-items:center;gap:10px}
+.btn{height:44px;border-radius:14px;border:1px solid var(--line);background:none;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:#50535B}
+.btn[aria-pressed=true]{background:var(--card2);border-color:#50535B}
+.btn.pri{background:var(--or);border-color:var(--or);color:var(--on-or);font-weight:600}
+.btn.sq{width:44px;padding:0;justify-content:center}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,nav a:focus-visible,.go:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.count{font-size:14px;color:var(--muted);white-space:nowrap;min-width:64px;text-align:center}
+.prog{height:3px;background:var(--line);margin:0 28px}
+.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.screen{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:18px 28px 28px;outline:none}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance;max-width:32em}
+.sh p{margin:0;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.s2{grid-column:span 2}.s3{grid-column:1/-1}.r2{grid-row:span 2}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;position:relative}
+.card.o{background:var(--or);color:var(--on-or)}
+.card.l{background:var(--lt);color:var(--on-lt)}
+.card.p{background:var(--card)}
+.card.ol{box-shadow:inset 0 0 0 2px var(--or)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card h3{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--on-lt);color:var(--lt);text-decoration:none;font-size:18px}
+.card:not(.l) .go{background:none;border:1px solid var(--line);color:var(--ink)}
+.card.o .go{border-color:rgba(0,0,0,.25);color:var(--on-or)}
+.more{font-size:14px;color:inherit;opacity:.75;text-decoration:none}
+.more:hover{opacity:1;text-decoration:underline}
+.t{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.card.o .t{color:var(--on-or-m)}.card.l .t{color:var(--on-lt-m)}
+.big{font-size:clamp(40px,4.4vw,60px);font-weight:600;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.big.or{color:var(--or-ink)}
+.cap{font-size:15px;color:var(--muted)}
+.card.o .cap{color:var(--on-or-m)}.card.l .cap{color:var(--on-lt-m)}
+.src{margin-top:auto;font-size:13px;color:var(--muted)}
+.card.o .src{color:var(--on-or-m)}.card.l .src{color:var(--on-lt-m)}
+.leg{display:flex;flex-direction:column;gap:0}
+.leg div{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.14);font-size:15px}
+.leg div:last-child{border:0}
+.leg i{width:14px;height:14px;border-radius:4px;flex:none}
+.leg b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.ring{position:relative;width:140px;height:140px;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.ring span{font-size:14px;color:var(--on-or-m)}
+.pill{display:inline-flex;align-items:center;border:1px solid #4A4C53;border-radius:999px;padding:8px 18px;font-size:16px;white-space:nowrap}
+.yr{color:var(--or-ink);font-size:16px}
+.fig{position:relative;min-height:150px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px 'Onest',Arial,sans-serif;fill:var(--muted)}
+.bar2{display:flex;align-items:stretch;border:1px solid #4A4C53;border-radius:16px;overflow:hidden}
+.bar2 span{flex:1;padding:12px 18px;font-weight:600;font-size:15px}
+.bar2 a{width:56px;border-left:1px solid #4A4C53;display:grid;place-items:center;text-decoration:none}
+.days{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.days div{border:1px solid #A9A8A4;border-radius:16px;padding:10px 14px;text-align:center;min-width:76px}
+.days div.on{background:var(--or);border-color:var(--or)}
+.days small{display:block;font-size:13px;color:var(--on-lt-m)}
+.days div.on small{color:var(--on-or-m)}
+.days b{font-size:22px;font-weight:600}
+.kv{display:flex;align-items:center;gap:18px;margin-top:auto;flex-wrap:wrap}
+.kv .sep{width:1px;align-self:stretch;background:rgba(0,0,0,.2)}
+.kv p{margin:0;font-size:15px;line-height:1.4}
+.vch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;flex:1;min-height:170px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--muted);padding-bottom:28px;text-align:right}
+.plot{display:flex;flex-direction:column}
+.bars{flex:1;display:flex;align-items:flex-end;justify-content:space-around;gap:14px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+.bars div{width:min(52px,22%);background:#3B3D44;border-radius:12px 12px 4px 4px;position:relative}
+.bars div.hl{background:var(--hatch)}
+.bars em{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#BDBCE8;color:#1B1B1E;font-style:normal;font-size:13px;font-weight:600;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.bars em.n{background:none;color:var(--muted);font-weight:500;padding:0}
+.xl{display:flex;justify-content:space-around;gap:14px;font-size:13px;color:var(--muted);padding-top:8px;text-align:center}
+.xl span{width:min(90px,30%)}
+.hb{display:flex;flex-direction:column;gap:10px}
+.hr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;align-items:center;gap:14px;font-size:15px}
+.hr .tr{height:26px;display:flex;align-items:center}
+.hr .tr i{display:block;height:100%;border-radius:6px;background:#4A4D55}
+.hr.hl .tr i{background:var(--or)}
+.hr.z .tr i{background:var(--hatch);width:6px}
+.hr b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.hr.z b{color:var(--or-ink)}
+.card.l .hr .tr i{background:#9C9B97}.card.l .hr.hl .tr i{background:var(--or)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.tag.y{background:#3A3022;color:#FFC08F;border-color:#5A4127}
+.tag.g{background:#26332B;color:#9ED3AE;border-color:#355241}
+.tag.r{background:#3A2626;color:#F2A7A7;border-color:#573636}
+.tag.h{background:#2E2F44;color:#C3C4F0;border-color:#45476A}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.d{color:var(--or-ink);font-weight:600}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:15px;color:var(--muted)}
+.card.o ul.l{color:var(--on-or-m)}
+ul.l b{color:var(--ink);font-weight:600}
+.card.o ul.l b{color:var(--on-or)}
+.dl{display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
+.dl p{margin:0}.dl b{color:var(--ink);font-weight:600}
+.card.o .dl{color:var(--on-or-m)}.card.o .dl b{color:var(--on-or)}
+.db{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px 14px;align-items:center;font-size:14px;color:var(--on-lt-m)}
+.db .ln{position:relative;height:14px;background:linear-gradient(90deg,transparent calc(50% - 1px),#A9A8A4 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+.db .seg{position:absolute;top:2px;height:10px;border-radius:5px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--on-lt-m);grid-column:2}
+ol.ask{margin:0;padding-left:28px;display:flex;flex-direction:column;gap:16px;font-size:clamp(18px,2vw,24px);font-weight:600;line-height:1.3}
+ol.ask li::marker{font-weight:600}
+ol.ask span{display:block;font-size:15px;font-weight:400;color:var(--on-or-m);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen.on .card{animation:rise .45s ease both}
+.screen.on .card:nth-child(2){animation-delay:.05s}.screen.on .card:nth-child(3){animation-delay:.1s}.screen.on .card:nth-child(4){animation-delay:.15s}.screen.on .card:nth-child(5){animation-delay:.2s}.screen.on .card:nth-child(6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){.screen.on .card{animation:none}.prog i{transition:none}}
+@media (max-height:780px) and (min-width:981px){.me{display:none}}
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:1/-1}.r2{grid-row:auto}}
+@media (max-width:980px){body{padding:0}.shell{border-radius:0;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;padding:12px 16px;gap:16px;overflow:visible}.me,.hint,nav p,.top .chip{display:none}nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}nav::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap;padding:8px 12px}.top{padding:14px 16px 10px}.prog{margin:0 16px}.screen{padding:18px 16px 24px}.logo span{display:none}}
+@media (max-width:640px){.grid,.grid.g2{grid-template-columns:minmax(0,1fr)}.top h1{display:none}.top{justify-content:space-between}.card{padding:22px 20px;border-radius:22px}.hr{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.5em;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left;font-size:13px}.stack td.n{justify-content:space-between}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="16" width="8" height="16" rx="3" fill="#FF8540"/><rect x="13" y="9" width="8" height="23" rx="3" fill="#FF8540" opacity=".75"/><rect x="24" y="2" width="8" height="30" rx="3" fill="#FF8540" opacity=".5"/></svg><span>Кредит в ЛК</span></div>
+<div class="me"><div class="ava">PO</div><div><b>Product Owner</b><span>Презентация пилота</span></div></div>
+<nav id="nav" aria-label="Экраны"></nav>
+<p class="hint"><kbd>←</kbd> <kbd>→</kbd> листать</p>
+</aside>
+<main>
+<div class="top">
+<h1>Итоги пилота · 11–29 ноября</h1><span class="chip">данные админки на 29.11.2026, 18:27 МСК</span>
+<div class="ctrl">
+<button class="btn sq" id="prev" aria-label="Предыдущий экран">←</button>
+<span class="count" id="count" aria-live="polite">1 из 14</span>
+<button class="btn pri" id="next" aria-label="Следующий экран">Дальше →</button>
+</div>
+</div>
+<div class="prog"><i id="bar"></i></div>
+<div class="deck" id="deck">
+
+<section class="screen" id="overview" data-nav="Обзор" data-grp="Итоги">
+<div class="sh"><h2>Спрос есть, путь до банка собран, есть первое одобрение</h2><p>184 заявки за 19 дней</p></div>
+<div class="grid">
+<div class="card o">
+<div class="ch"><h3>Клиенты</h3><a class="more" href="#funnel">Воронка</a></div>
+<div class="ring"><svg viewBox="0 0 200 200" aria-label="74 из 164 клиентов подтвердили потребность"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="20"/><circle cx="100" cy="100" r="80" fill="none" stroke="#1B1B1E" stroke-width="20" stroke-linecap="round" stroke-dasharray="226.8 502.7"/></svg><div><b>164</b><span>клиента</span></div></div>
+<div class="leg"><div><i style="background:#1B1B1E"></i>Подтвердили потребность<b>74</b></div><div><i style="background:rgba(0,0,0,.2)"></i>Не дошли до ссылки в ЛК<b>90</b></div></div>
+</div>
+<div class="card p">
+<div class="ch"><span class="pill">Заявки по дням</span><span class="yr">/ ноябрь</span></div>
+<div class="fig" id="daily"></div>
+<div class="bar2"><span>В среднем 9,7 заявки в день</span><a href="#dynamics" aria-label="К динамике">↗</a></div>
+</div>
+<div class="card l">
+<div class="ch"><h3>До банка</h3><a class="go" href="#banks" aria-label="К банковскому этапу">↗</a></div>
+<div class="days"><div><small>Отказ</small><b>9</b></div><div><small>Залог</small><b>2</b></div><div class="on"><small>Готов выдать</small><b>1</b></div></div>
+<div class="kv"><span class="big">15</span><span class="sep"></span><p><b>подано в банк</b><br>выдано 0 · +1 за 5 дней</p></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Узкое место</h3><a class="more" href="#banks">Детали</a></div>
+<span class="big or">0 из 15</span>
+<p class="t">Т-Банк, единственный банк на входе, отказал 9 клиентам и ещё двоим предложил только залог. Ограничение в одобрениях.</p>
+</div>
+<div class="card ol">
+<div class="ch"><h3>Прескоринг Альфа-Банка</h3><a class="more" href="#steps">План</a></div>
+<span class="big or">2 744</span>
+<p class="t">клиента с действующим предложением банка. Проверено 5 272 ИНН, предложения есть у 2 760 — это 52%.</p>
+</div>
+<div class="card">
+<div class="ch"><h3>Первый звонок</h3><a class="more" href="#speed">Детали</a></div>
+<div class="vch"><div class="yax"><span>40 ч</span><span>20 ч</span><span>0</span></div><div class="plot"><div class="bars"><div style="height:85%"><em class="n">34 ч</em></div><div style="height:38.5%"><em class="n">15 ч</em></div><div class="hl" style="height:2.3%"><em>54 мин</em></div></div><div class="xl"><span>11–17.11</span><span>18–24.11</span><span>25–29.11</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="funnel" data-nav="Воронка" data-grp="Итоги">
+<div class="sh"><h2>Из 164 клиентов до банка дошли 15</h2></div>
+<div class="grid">
+<div class="card s3">
+<div class="ch"><h3>Воронка на 29 ноября</h3><span class="tag">по данным · админка</span></div>
+<div class="hb" id="fun"></div>
+<p class="src">«Взяты в работу» — без 15 новых клиентов с выходных. «Подтвердили потребность» — менеджер дозвонился и отправил ссылку в ЛК. «В банк» — по комментариям менеджеров.</p>
+</div>
+<div class="card s3">
+<div class="ch"><h3>Ответы банков</h3></div>
+<ul class="l"><li><b>0046</b> — Т-Банк и ВТБ готовы выдать, клиента не устроил срок</li><li><b>0079</b> — встречное: 500 тыс ₽ на 12 мес под 23,9%, затем банк попросил залог</li></ul>
+</div>
+</div>
+</section>
+
+<section class="screen" id="dynamics" data-nav="Динамика" data-grp="Итоги">
+<div class="sh"><h2>За пять дней: +31 клиент наверху, +1 в банке</h2><p>Срезы админки 24.11 20:45 и 29.11 18:27 МСК</p></div>
+<div class="grid">
+<div class="card s3">
+<div class="ch"><h3>Шаги воронки, уникальные клиенты</h3><span class="tag">по данным</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Шаг</th><th class="n">24.11</th><th class="n">29.11</th><th class="n">Прирост</th></tr></thead><tbody id="dyn"></tbody></table></div>
+</div>
+<div class="card s3">
+<div class="ch"><h3>Заявок в день</h3><span class="tag">по данным</span></div>
+<div class="vch"><div class="yax"><span>15</span><span>7,5</span><span>0</span></div><div class="plot"><div class="bars"><div style="height:90.7%"><em class="n">13,6</em></div><div style="height:53.3%"><em class="n">8,0</em></div><div class="hl" style="height:44%"><em>6,6</em></div></div><div class="xl"><span>11–17.11</span><span>18–24.11</span><span>25–29.11</span></div></div></div>
+<p class="t">Поток с одного баннера снижается. Возможная причина — база уже видела предложение. <span class="tag h">гипотеза</span></p>
+</div>
+</div>
+</section>
+
+<section class="screen" id="losses" data-nav="Потери" data-grp="Итоги">
+<div class="sh"><h2>Почему закрываются: больше трети — недозвон</h2><p>103 закрытых клиента, причины из комментариев менеджеров</p></div>
+<div class="grid">
+<div class="card s2 r2">
+<div class="ch"><h3>Причины закрытия</h3><span class="tag">ручная разметка</span></div>
+<div class="hb" id="loss"></div>
+</div>
+<div class="card o">
+<div class="ch"><h3>Активны</h3></div>
+<div class="kv" style="margin-top:0"><span class="big">61</span><p>клиент<br>в работе 46 · новых 15</p></div>
+<p class="t">Новые пришли с вечера пятницы и ждут первого звонка.</p>
+</div>
+<div class="card">
+<div class="ch"><h3>Что из этого лечится</h3></div>
+<div class="dl"><p><b>Недозвон, 38</b> — потеря процесса: регламент прозвона, звонок с другого номера, скорость первого касания.</p><p><b>Нецелевые и стоп-факторы, 27</b> — нормальный фильтр, отсеялись бы при любом процессе.</p></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="banks" data-nav="Банки" data-grp="Итоги">
+<div class="sh"><h2>Банки: 15 подано, один банк на входе</h2><p>Все 15 первым шагом шли в Т-Банк</p></div>
+<div class="grid">
+<div class="card r2">
+<div class="ch"><h3>Ответ Т-Банка</h3></div>
+<div class="hb" id="tb"></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Второй круг — у 11 из 15</h3></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Поток</span><span class="pill">Сравни.ру · Альфа</span><span class="pill">Озон Банк</span><span class="pill">МСП Банк</span></div>
+<p class="t">В работе у партнёра или ждут ответа банка — 7 клиентов. 0124 в Потоке прошла финальную проверку.</p>
+</div>
+<div class="card o">
+<div class="ch"><h3>Первые положительные решения</h3></div>
+<ul class="l"><li><b>0046</b> — Т-Банк и ВТБ готовы выдать, клиента не устроил срок</li><li><b>0079</b> — встречное: 500 тыс ₽ на 12 мес под 23,9%</li></ul>
+</div>
+<div class="card l s2">
+<div class="ch"><h3>Разрыв по сроку</h3></div>
+<div class="db"><span>Клиенты</span><div class="ln"><span class="seg" style="left:42.9%;width:57.1%;background:#1B1B1E"></span></div><span>Банки</span><div class="ln"><span class="seg" style="left:14.3%;width:2%;min-width:10px;background:var(--or)"></span></div><div class="scale"><span>0</span><span>12</span><span>36</span><span>60</span><span>84 мес</span></div></div>
+<p class="t">22 из 34 указавших срок хотят от 36 месяцев, часто под рефинансирование; банки предлагают 12. Несоответствие продукта запросу — гипотеза, не проверена.</p>
+</div>
+</div>
+</section>
+
+<section class="screen" id="speed" data-nav="Скорость" data-grp="Итоги">
+<div class="sh"><h2>Первый звонок: от 34 часов до 54 минут</h2></div>
+<div class="grid">
+<div class="card s2">
+<div class="ch"><h3>Медиана до первой попытки связи</h3><span class="tag">по данным</span></div>
+<div class="vch" style="min-height:300px"><div class="yax"><span>40 ч</span><span>30 ч</span><span>20 ч</span><span>10 ч</span><span>0</span></div><div class="plot"><div class="bars"><div style="height:85%"><em class="n">34 ч</em></div><div style="height:38.5%"><em class="n">15,4 ч</em></div><div class="hl" style="height:2.3%"><em>54 мин</em></div></div><div class="xl"><span>11–17.11 · 74 заявки</span><span>18–24.11 · 52 заявки</span><span>25–29.11 · 16 заявок</span></div></div></div>
+</div>
+<div class="card ol">
+<div class="ch"><h3>Слабое место — выходные</h3></div>
+<div class="kv" style="margin-top:0"><span class="big or">17</span><p>заявок с вечера пятницы<br><span class="cap">ещё без звонка</span></p></div>
+<p class="t">Дежурства в выходные нет.</p>
+</div>
+</div>
+</section>
+
+<section class="screen" id="done" data-nav="Что сделано" data-grp="Работа">
+<div class="sh"><h2>Что сделано за полтора месяца</h2><p>Запуск пилота — 11.11.2026</p></div>
+<div class="grid">
+<div class="card"><h3>Продукт для клиента</h3><ul class="l"><li>Лендинг и форма заявки в вебе и приложении</li><li>Личный кабинет: согласия, компания, паспорт, выписка</li><li>Инструкция по сбору выписки 1С/TXT и её распознавание</li><li>Ссылка для бухгалтера по SMS и email</li></ul></div>
+<div class="card"><h3>Админка и процесс</h3><ul class="l"><li>Статусы, журнал звонков, история действий</li><li>Очередь «Требуют внимания»: просроченные звонки, без попытки связи, документы без реакции</li><li>Статистика по менеджерам и источникам</li><li>Уведомления о заявках в Telegram</li></ul></div>
+<div class="card"><h3>Отдел продаж</h3><ul class="l"><li>Обучение менеджеров</li><li>База знаний: 37 материалов — 16 ситуаций, 14 инструкций, 7 скриптов</li><li>Регламент прозвона</li><li>Проверка стоп-факторов на первом звонке</li></ul></div>
+<div class="card"><h3>Банки</h3><ul class="l"><li>Прескоринг в Альфа-Банке</li><li>Ждём результаты прескоринга от Т-Банка</li></ul></div>
+<div class="card o s2"><h3>Прескоринг Альфа-Банка</h3><div class="kv" style="margin-top:0"><span class="big">2 744</span><p>клиента с действующим<br>предложением</p></div><ul class="l"><li>Проверено <b>5 272</b> ИНН из 5 275</li><li>Предложения у <b>2 760</b>, это 52%</li><li><b>9 сегментов</b> для баннеров по продукту и сумме</li></ul></div>
+</div>
+</section>
+
+<section class="screen" id="learned" data-nav="Что узнали" data-grp="Работа">
+<div class="sh"><h2>Что пилот уже показал</h2></div>
+<div class="card">
+<div class="scroll"><table class="stack"><thead><tr><th>Вопрос</th><th>Ответ</th><th>На чём основано</th><th>Уверенность</th></tr></thead><tbody id="lrn"></tbody></table></div>
+</div>
+</section>
+
+<section class="screen" id="steps" data-nav="План" data-grp="Дальше">
+<div class="sh"><h2>План: сначала одобряемость, потом поток</h2><p>Декабрь–январь</p></div>
+<div class="grid g2">
+<div class="card o">
+<div class="ch"><h3>Шаг 1 · Баннеры для предодобренных Альфы</h3></div>
+<div class="dl"><p><b>Кому.</b> 1 637 клиентов с основным предложением в зелёной зоне — из 2 744 с действующим предложением.</p><p><b>Условие.</b> Отдельный путь без выписки TXT: в текущем пути клиенты упираются в неё.</p></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Шаг 2 · Прескоринг в Т-Банке</h3></div>
+<div class="dl"><p><b>Статус.</b> В процессе: ждём результаты прескоринга.</p></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Шаг 3 · Email-рассылка</h3></div>
+<div class="dl"><p><b>Кому.</b> Предодобренным клиентам и сегменту, которому показывали баннер, — чтобы догнать тех, кто его не видел.</p><p><b>Когда.</b> Когда будут первые выдачи и второй банк, который одобряет клиентов из отказов Т-Банка.</p></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Шаг 4 · Интеграция с YoFin</h3></div>
+<div class="dl"><p><b>Что.</b> Отправка заявки в другие банки без повторной сборки заявки.</p><p><b>Зачем.</b> Сейчас после отказа Т-Банка клиент заново заводит заявку у другого партнёра — и часть клиентов на этом теряем.</p></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="evaluation" data-nav="Оценка пилота" data-grp="Оценка">
+<div class="sh"><h2>Как оценивать пилот: предлагаю A и B</h2></div>
+<div class="grid">
+<div class="card ol"><div class="ch"><h3>A · Проверка гипотез</h3></div><div class="dl"><p><b>Успех:</b> получены ответы на ключевые вопросы пилота, включая отрицательные:</p><ul class="l"><li>Есть ли спрос в базе? — <b>да</b></li><li>Доходят ли клиенты до документов? — <b>частично</b></li><li>Что нужно для выдач? — <b>больше банков и путь без запроса выписки</b></li><li>Есть ли у банка предложения для базы? — <b>у половины</b></li><li>Совпадает ли продукт с запросом по сроку? — <b>скорее нет</b></li></ul><p><b>Плюс:</b> так пилот и задумывался; «один банк не работает» — тоже результат.</p><p><b>Минус:</b> денег не показывает, нужен следующий шаг с измеримым итогом.</p></div></div>
+<div class="card ol"><div class="ch"><h3>B · Цели на следующий этап</h3></div><div class="dl"><p><b>Суть:</b> сейчас договариваемся, каких цифр достигаем к 31.01.2027: например, не меньше 30 клиентов подано в банк и не меньше 2 выдач. И что делаем, если не достигли.</p><p><b>Успех:</b> к 31.01.2027 цели выполнены — или по заранее согласованному правилу меняем модель.</p><p><b>Плюс:</b> решение «продолжать или менять модель» — по данным, а не по впечатлению.</p><p><b>Минус:</b> я беру обязательство по цифрам.</p></div></div>
+<div class="card"><div class="ch"><h3>C · Готовность процесса</h3></div><div class="dl"><p><b>Успех:</b> скорость звонка, доля обработанных заявок, доля с полным комплектом.</p><p><b>Плюс:</b> видно, что процесс управляем и улучшается.</p><p><b>Минус:</b> это входы, а не результат; одной этой рамки мало.</p></div></div>
+<div class="card l s3"><p class="t" style="font-size:17px;color:var(--on-lt)">По выдачам сейчас видно: один банк без прескоринга не работает. Ставки большие, банки на сроки больше 12 месяцев не выдают.</p></div>
+</div>
+</section>
+
+<section class="screen" id="gates" data-nav="Цели на январь" data-grp="Оценка">
+<div class="sh"><h2>Цели на 31 января 2027 — предложение</h2></div>
+<div class="grid">
+<div class="card s3">
+<div class="scroll"><table class="stack"><thead><tr><th>Метрика</th><th>Сейчас</th><th>Порог</th><th>Зачем</th></tr></thead><tbody id="gt"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="asks" data-nav="Что прошу" data-grp="Оценка">
+<div class="sh"><h2>Что прошу решить</h2><p>Каждое решение снимает конкретное ограничение</p></div>
+<div class="card o">
+<ol class="ask">
+<li>Согласовать критерии оценки пилота и цели на 31.01.2027<span>Чтобы следующий этап оценивался по заранее названным цифрам</span></li>
+<li>Отдельный путь для предодобренных клиентов Альфы — до запуска баннеров<span>Без выписки TXT</span></li>
+<li>Дежурство менеджеров в выходные<span>Сейчас 17 заявок ждут звонка с вечера пятницы</span></li>
+<li>Условия комиссии YoFin, Эвотора и банков<span>Без них юнит-экономику и порог окупаемости не посчитать</span></li>
+</ol>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fun=[['Заявки',184],['Уникальные клиенты',164],['Взяты в работу',149],['Подтвердили потребность',74],['Вошли в ЛК',33],['Загрузили паспорт',28],['Загрузили выписку',23],['Отправлены в банк',15],['Выдано',0]];
+document.getElementById('fun').innerHTML=fun.map(([k,v],i)=>`<div class="hr${i===7?' hl':''}${v===0?' z':''}"><span>${k}</span><span class="tr"><i style="width:${v/184*100}%"></i></span><b>${v}</b></div>`).join('');
+const loss=[['Не дозвонились или клиент пропал',38],['Нецелевые: смотрели условия, не подавали',15],['Отказались, причину не назвали',12],['Стоп-факторы: просрочки, КИ, гражданство',12],['Отложили на потом',7],['Нашли деньги в другом месте',7],['Не готовы дать паспорт или выписку',5],['Не устроили ставка или срок',3],['Закрыты после ответа банка',3],['Без комментария',1]];
+document.getElementById('loss').innerHTML=loss.map(([k,v],i)=>`<div class="hr${i===0?' hl':''}"><span>${k}</span><span class="tr"><i style="width:${v/38*100}%"></i></span><b>${v}</b></div>`).join('');
+const tb=[['Отказ',9],['Только под залог',2],['Технический блок',2],['Готов выдать, не устроил срок',1],['Ждём ответа',1]];
+document.getElementById('tb').innerHTML=tb.map(([k,v],i)=>`<div class="hr${i===0?' hl':''}" style="grid-template-columns:minmax(0,1fr) minmax(0,.8fr) 2em"><span>${k}</span><span class="tr"><i style="width:${v/9*100}%"></i></span><b>${v}</b></div>`).join('');
+const dyn=[['Заявки',150,184],['Уникальные клиенты',133,164],['Подтвердили потребность',60,74],['Вошли в ЛК',29,33],['Загрузили паспорт',25,28],['Загрузили выписку',20,23],['Отправлены в банк',14,15],['Выдано',0,0]];
+document.getElementById('dyn').innerHTML=dyn.map(([k,a,b])=>`<tr><td>${k}</td><td class="n">${a}</td><td class="n">${b}</td><td class="n${b-a?' d':''}">${b-a?'+'+(b-a):'0'}</td></tr>`).join('');
+const tg={'по данным':'g','по данным, n=15':'g','по данным банка':'g','гипотеза':'h'};
+const an={'Да':'g','Частично':'y','Нет':'r','Скорее нет':'r','Не знаем':'','У половины':'y','Больше банков':'y'};
+const lrn=[['Есть ли спрос на кредит в базе?','Да','164 клиента за 19 дней, источник — только баннер в ЛК','по данным'],['Доходят ли клиенты до документов?','Частично','Из 74 со ссылкой в ЛК вошли 33, выписку загрузили 23; главный барьер — выписка TXT','по данным'],['Что нужно, чтобы пошли выдачи?','Больше банков','С одним банком на входе — 9 отказов и 2 «только под залог» из 15. Нужны банки, где у клиентов обороты, и прескоринг до подачи','по данным, n=15'],['Есть ли у банка предложения для нашей базы?','У половины','Альфа: предложения у 2 760 из 5 272 ИНН','по данным банка'],['Совпадает ли продукт с запросом по сроку?','Скорее нет','22 из 34 указавших срок хотят от 36 мес, банки предлагают 12 мес','гипотеза']];
+document.getElementById('lrn').innerHTML=lrn.map(([q,a,b,c])=>`<tr><td>${q}</td><td><span class="tag ${an[a]}">${a}</span></td><td style="color:var(--muted)">${b}</td><td><span class="tag ${tg[c]||''}">${c}</span></td></tr>`).join('');
+const gt=[['Банки на входе','1, плюс 4 партнёра','≥ 3','с одним банком выдач 0'],['Клиенты, поданные в банк','15','≥ 30 нарастающим','на меньшем числе судить не по чему'],['Из них предодобренные','0','≥ 5','проверка прескоринга'],['Выдачи','0','≥ 2','планка стратегии: 10 на 150'],['Первый звонок, рабочее время','медиана 54 мин (n=16)','≤ 2 ч у 80% заявок','удержать на всём потоке'],['Ответ банка в поле «Решение»','0 из 15','у всех поданных','без учёта одобрения не посчитать']];
+document.getElementById('gt').innerHTML=gt.map(r=>`<tr>${r.map((c,i)=>`<td${i===2?' style="color:var(--or-ink);font-weight:600"':i===3?' style="color:var(--muted)"':''}>${c}</td>`).join('')}</tr>`).join('');
+
+const deck=document.getElementById('deck'),scr=[...deck.querySelectorAll('.screen')],ids=scr.map(s=>s.id),nav=document.getElementById('nav');
+let g='';nav.innerHTML=scr.map(s=>{const h=s.dataset.grp!==g?`<p>${esc(s.dataset.grp)}</p>`:'';g=s.dataset.grp;return h+`<a href="#${s.id}"><i></i>${esc(s.dataset.nav)}</a>`}).join('');
+const links=[...nav.querySelectorAll('a')],cnt=document.getElementById('count'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1;
+const mark=i=>{if(i===cur)return;cur=i;scr.forEach((s,j)=>s.classList.toggle('on',j===i));links.forEach((a,j)=>a.setAttribute('aria-current',j===i));cnt.textContent=`${i+1} из ${scr.length}`;bar.style.width=`${(i+1)/scr.length*100}%`;prev.disabled=i===0;next.disabled=i===scr.length-1;if(nav.scrollWidth>nav.clientWidth+4)nav.scrollTo({left:links[i].offsetLeft-nav.clientWidth/2+links[i].offsetWidth/2,behavior:rm?'auto':'smooth'});try{history.replaceState(null,'','#'+ids[i])}catch(e){}};
+const go=(i,sm=true)=>{i=Math.max(0,Math.min(scr.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:sm&&!rm?'smooth':'auto'});mark(i)};
+let tmo;deck.addEventListener('scroll',()=>{clearTimeout(tmo);tmo=setTimeout(()=>mark(Math.round(deck.scrollLeft/deck.clientWidth)),90)});
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=ids.indexOf(a.getAttribute('href').slice(1));if(i<0)return;e.preventDefault();go(i)});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home'){go(0)}else if(k==='End'){go(scr.length-1)}});
+addEventListener('hashchange',()=>{const i=ids.indexOf(location.hash.slice(1));if(i>=0&&i!==cur)go(i)});
+const ro=new ResizeObserver(()=>{if(cur>=0)deck.scrollLeft=cur*deck.clientWidth});ro.observe(deck);
+const d=[13,25,13,12,9,17,6,11,8,11,7,4,8,7,9,6,5,8,5],dl=['11.11','17.11','24.11','29.11'],di=[0,6,13,18],fig=document.getElementById('daily');
+const drawDaily=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;const L=30,R=14,T=12,B=26,mx=30;const x=i=>L+i*(W-L-R)/(d.length-1),y=v=>T+(1-v/mx)*(H-T-B);const p=d.map((v,i)=>[x(i),y(v)]);let c=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],e=p[i+1],f=p[i+2]||e;c+=` C${b[0]+(e[0]-a[0])/6},${b[1]+(e[1]-a[1])/6} ${e[0]-(f[0]-b[0])/6},${e[1]-(f[1]-b[1])/6} ${e[0]},${e[1]}`}const lp=p[p.length-1];let s=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8540" stop-opacity=".35"/><stop offset="1" stop-color="#FF8540" stop-opacity="0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8540" stop-opacity=".5"/><stop offset="1" stop-color="#FF8540" stop-opacity="0"/></linearGradient></defs>`;[0,10,20,30].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#383A41"/>`;s+=`<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`});di.forEach((k,j)=>{s+=`<text x="${x(k)}" y="${H-6}" text-anchor="${j===0?'start':j===di.length-1?'end':'middle'}">${dl[j]}</text>`});s+=`<path d="${c} L${lp[0]},${y(0)} L${p[0][0]},${y(0)} Z" fill="url(#ga)"/><path d="${c}" fill="none" stroke="#FF8540" stroke-width="2.5"/><rect x="${lp[0]-5}" y="${lp[1]}" width="10" height="${y(0)-lp[1]}" fill="url(#gb)"/><circle cx="${lp[0]}" cy="${lp[1]}" r="6" fill="#2A2B30" stroke="#FF8540" stroke-width="3"/>`;const pk=p[1];s+=`<text x="${pk[0]+10}" y="${pk[1]+4}" style="fill:#F2F0EC">25 — пик, 12.11</text>`;fig.innerHTML=`<svg aria-label="Заявки по дням, 11–29 ноября: от 25 в пике до 5 в конце периода">${s}</svg>`};
+const fro=new ResizeObserver(drawDaily);fro.observe(fig);
+const st=ids.indexOf(location.hash.slice(1));requestAnimationFrame(()=>go(st>=0?st:0,false));
+}
+</script>
+</body>
+</html>
